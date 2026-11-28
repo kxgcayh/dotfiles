@@ -6,6 +6,7 @@ tap "heroku/brew", trusted: true
 brew "fish"
 brew "tmux"
 brew "herdr"
+brew "mosh"
 
 brew "gh"
 brew "lazygit"
