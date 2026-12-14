@@ -48,7 +48,7 @@ elif [[ -x /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home/bin/ja
 fi
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 export PATH="$HOME/.cargo/bin:$PATH"
-export FVM_CACHE_PATH="${FVM_CACHE_PATH:-$HOME/.fvm}"
+export FVM_CACHE_PATH="${FVM_CACHE_PATH:-$HOME/fvm}"
 export PATH="$FVM_CACHE_PATH/default/bin:$PATH"
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$PATH"
