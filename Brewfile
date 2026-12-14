@@ -30,6 +30,7 @@ brew "sqlite"
 brew "ffmpeg"
 brew "awscli"
 brew "heroku"
+brew "firebase-cli"
 
 # Package managers
 brew "mise"
