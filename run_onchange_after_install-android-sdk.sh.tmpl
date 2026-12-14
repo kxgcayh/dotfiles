@@ -1,0 +1,49 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Installs the Android SDK where Android Studio expects it. Edit the package
+# list below to change versions; chezmoi re-runs this script when it changes.
+
+set -e
+
+# chezmoi may run before Homebrew's bin directory is on PATH (fresh machine).
+PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
+PLATFORM="android-37.0"
+BUILD_TOOLS="37.0.0"
+SYSTEM_IMAGE="system-images;$PLATFORM;google_apis_playstore;arm64-v8a"
+AVD_NAME="Pixel_API_37"
+
+sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+if [ ! -x "$sdkmanager" ]; then
+	sdkmanager="$(brew --prefix 2>/dev/null)/share/android-commandlinetools/cmdline-tools/latest/bin/sdkmanager"
+fi
+if [ ! -x "$sdkmanager" ]; then
+	echo "sdkmanager not found; skipping Android SDK install" >&2
+	exit 0
+fi
+
+# sdkmanager needs Java: prefer Android Studio's bundled JDK, then Homebrew's JDK 17.
+studio_jdk="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+brew_jdk="$(brew --prefix openjdk@17 2>/dev/null)/libexec/openjdk.jdk/Contents/Home"
+if [ -x "$studio_jdk/bin/java" ]; then
+	export JAVA_HOME="$studio_jdk"
+elif [ -x "$brew_jdk/bin/java" ]; then
+	export JAVA_HOME="$brew_jdk"
+fi
+
+mkdir -p "$ANDROID_HOME"
+yes | "$sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
+"$sdkmanager" --sdk_root="$ANDROID_HOME" \
+	"cmdline-tools;latest" \
+	"platform-tools" \
+	"emulator" \
+	"platforms;$PLATFORM" \
+	"build-tools;$BUILD_TOOLS" \
+	"$SYSTEM_IMAGE"
+
+avdmanager="$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager"
+if ! "$avdmanager" list avd -c 2>/dev/null | grep -qx "$AVD_NAME"; then
+	echo no | "$avdmanager" create avd --name "$AVD_NAME" --package "$SYSTEM_IMAGE"
+fi
+{{- end -}}

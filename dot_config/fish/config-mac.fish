@@ -13,7 +13,7 @@ set -gx PATH /opt/homebrew/bin $PATH
 
 # Android SDK
 set -gx ANDROID_HOME $HOME/Library/Android/sdk
-set -gx PATH $PATH $ANDROID_HOME/emulator $ANDROID_HOME/tools $ANDROID_HOME/platform-tools
+set -gx PATH $PATH $ANDROID_HOME/emulator $ANDROID_HOME/cmdline-tools/latest/bin $ANDROID_HOME/platform-tools
 
 # React Native Editor
 set -xg REACT_EDITOR subl
@@ -22,6 +22,8 @@ set -xg REACT_EDITOR subl
 set ANDROID_JAVA_HOME /Applications/Android\ Studio.app/Contents/jbr/Contents/Home
 if test -f $ANDROID_JAVA_HOME/bin/java
     set -gx JAVA_HOME $ANDROID_JAVA_HOME
+else if test -x /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home/bin/java
+    set -gx JAVA_HOME /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
 else if test -x /usr/libexec/java_home
     set -l java_home (/usr/libexec/java_home -v 17 2>/dev/null)
     and set -gx JAVA_HOME $java_home

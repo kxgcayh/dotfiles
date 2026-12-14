@@ -48,6 +48,7 @@ cask "ghostty"
 cask "sublime-text"
 cask "zed"
 cask "android-studio"
+cask "android-commandlinetools"
 
 # Fonts
 cask "font-meslo-for-powerlevel10k"

@@ -1,0 +1,20 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Installs the default Flutter version with fvm. Change FLUTTER_VERSION to
+# upgrade; chezmoi re-runs this script when it changes.
+
+set -e
+
+# chezmoi may run before Homebrew's bin directory is on PATH (fresh machine).
+PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+FLUTTER_VERSION="3.44.9"
+
+if ! command -v fvm >/dev/null 2>&1; then
+	echo "fvm not found; skipping Flutter install" >&2
+	exit 0
+fi
+
+fvm install "$FLUTTER_VERSION"
+fvm global "$FLUTTER_VERSION"
+{{- end -}}
