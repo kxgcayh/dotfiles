@@ -50,4 +50,7 @@
     "light": "One Light",
     "dark": "Dark Matter Code Mars Hard",
   },
+  "auto_install_extensions": {
+    "dark-matter-code-theme": true,
+  },
 }
